@@ -23,8 +23,13 @@ public class DroppedItem  extends Entity {
     }
 
     public void draw() {
-        float offset1 = (float) Math.sin(Game.timer)*10;
-        float offset2 = (float) Math.cos(Game.timer)*5;
-        item.draw(x + offset1,y + offset2);
+        float offset = (float) Math.cos(Game.timer)*1;
+
+        sketch.pushMatrix();
+        sketch.translate(x-offset*image.pixelWidth/2f,y);
+        sketch.scale(offset ,1);
+
+        item.draw(0,offset*10);
+        sketch.popMatrix();
     }
 }

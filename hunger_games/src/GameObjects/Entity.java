@@ -101,7 +101,7 @@ public abstract class Entity {
     }
 
     public void cameraDraw(){
-        float x = Game.mainCharacter.x - sketch.pixelWidth/2f + 125;
+        float x = Game.mainCharacter.x - sketch.pixelWidth/2f + 90;
         float y = Game.mainCharacter.y - sketch.pixelHeight/2f + 100;
 
         this.x -= x;

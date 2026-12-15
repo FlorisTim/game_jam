@@ -34,7 +34,7 @@ public class Player extends Entity {
 
     public void draw(){
         sketch.pushMatrix();
-        sketch.translate(120,100);
+        sketch.translate(70,100);
         float speed = (float) Math.sqrt(xVel*xVel + yVel*yVel)/20;
         leftLeg(speed);
         rightLeg(speed);
