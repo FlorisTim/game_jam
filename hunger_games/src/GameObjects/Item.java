@@ -10,6 +10,9 @@ public abstract class Item {
     public PImage image = null;
     public boolean used = false;
     public static PApplet sketch = null;
+    public void useSingular(){
+        use(owner);
+    }
     public abstract void use(Entity target);
     public abstract void draw(float x, float y);
     public void remove(){

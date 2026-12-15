@@ -19,6 +19,7 @@ public class Player extends Entity {
     }
 
     public void start() {
+        giveItem(new Sword(5, 10));
     }
 
     public void update() {
