@@ -2,29 +2,23 @@ package GameObjects.Entities;
 
 import Engine.Game;
 import GameObjects.Entity;
-import GameObjects.Items.Egg;
-import GameObjects.Items.RottenApple;
 import GameObjects.Items.Sword;
+import processing.core.PConstants;
 import processing.core.PImage;
 
 
 public class Player extends Entity {
-    public int health = 100;
-    public int maxHealth = 100;
-
-    PImage second = sketch.loadImage("assets/john_smith_2.png");
-
     public Player(float x, float y) {
         super(x, y);
 
+        health = 10;
+        maxHealth = 100;
+
         image = sketch.loadImage("assets/john_smith.png");
         image.resize(200,200);
-        second.resize(200,200);
     }
 
     public void start() {
-        giveItem(new RottenApple());
-giveItem(new Egg());
     }
 
     public void update() {
@@ -39,10 +33,68 @@ giveItem(new Egg());
     }
 
     public void draw(){
-        if (Game.timer % 2 < 1 ||  (Math.abs(xVel) < 0.3 && Math.abs(yVel) < 0.3)) {
-            sketch.image(image, x, y);
-        } else {
-            sketch.image(second, x, y);
-        }
+        sketch.pushMatrix();
+        sketch.translate(120,100);
+        float speed = (float) Math.sqrt(xVel*xVel + yVel*yVel)/20;
+        leftLeg(speed);
+        rightLeg(speed);
+        leftArm(speed);
+        torso(speed);
+        rightArm(speed);
+        sketch.popMatrix();
+    }
+
+    void torso(float speed){
+        sketch.fill(255,255,1);
+
+        sketch.pushMatrix();
+        sketch.translate(x,y-60);
+        sketch.rect(-22,  (float)Math.cos((Game.timer*4)) * speed * 10,44,60);
+        sketch.rect(-18,  (float)Math.sin((Game.timer*4)) * speed * 10 - 36,36,36);
+        sketch.popMatrix();
+    }
+
+    void leftArm(float speed){
+
+        sketch.fill(255,255,1);
+
+        sketch.pushMatrix();
+        sketch.translate(x-30,y-60);
+        sketch.rotate((float)Math.sin((Game.timer*4) + PConstants.PI) * speed);
+        sketch.rect(-7,0,14,60);
+        sketch.popMatrix();
+    }
+
+    void rightArm(float speed){
+
+        sketch.fill(255,1,1);
+
+        sketch.pushMatrix();
+        sketch.translate(x+30,y-60);
+        sketch.rotate((float)Math.sin((Game.timer*4) ) * speed);
+        sketch.rect(-7,0,14,60);
+        sketch.popMatrix();
+    }
+
+    void rightLeg(float speed){
+
+        sketch.fill(255,1,255);
+
+        sketch.pushMatrix();
+        sketch.translate(x+15,y);
+        sketch.rotate((float)Math.sin((Game.timer*4) + PConstants.PI) * speed);
+        sketch.rect(-9,0,18,60);
+        sketch.popMatrix();
+    }
+
+    void leftLeg(float speed){
+
+        sketch.fill(1,1,255);
+
+        sketch.pushMatrix();
+        sketch.translate(x-15,y);
+        sketch.rotate((float)Math.sin(Game.timer*4) * speed);
+        sketch.rect(-9,0,18,60);
+        sketch.popMatrix();
     }
 }

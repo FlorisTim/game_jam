@@ -59,7 +59,7 @@
                 e.move();
                 e.update();
                 e.removeEmptyItems();
-                e.draw();
+                e.cameraDraw();
             }
             float inventX = 0;
             for (Item i : mainCharacter.inventory){
