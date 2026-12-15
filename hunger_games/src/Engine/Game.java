@@ -1,5 +1,6 @@
 package Engine;
 
+import GameObjects.Entities.Chicken;
 import GameObjects.Entities.DroppedItem;
 import GameObjects.Entities.Player;
 import GameObjects.Entity;
@@ -47,7 +48,7 @@ public class Game {
             entities.add(new Player(150, 0));
             entities.add(new DroppedItem(120, 0, new Apple()));
             entities.add(new DroppedItem(200, 20, new Apple()));
-            entities.add(new DroppedItem(665, 400, new Apple()));
+            entities.add(new Chicken(20,20));
 
             for (Entity e : entities) {
                 e.start();
