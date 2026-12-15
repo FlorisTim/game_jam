@@ -2,7 +2,7 @@ package GameObjects.Entities;
 
 import Engine.Game;
 import GameObjects.Entity;
-import GameObjects.Items.Apple;
+import GameObjects.Items.Sword;
 import processing.core.PImage;
 
 
@@ -17,15 +17,11 @@ public class Player extends Entity {
 
         image = sketch.loadImage("assets/john_smith.png");
         image.resize(200,200);
-        second.resize(215,200);
+        second.resize(200,200);
     }
 
     public void start() {
-        giveItem(new Apple());
-        giveItem(new Apple());
-        giveItem(new Apple());
-        giveItem(new Apple());
-        giveItem(new Apple());
+        giveItem(new Sword(200));
     }
 
     public void update() {

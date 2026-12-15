@@ -75,6 +75,7 @@ public abstract class Entity {
 
     public boolean alive = true;
 
+
     public void giveItem(Item item) {
         inventory.add(item);
         item.owner = this;
@@ -97,6 +98,11 @@ public abstract class Entity {
     public void damage(int amount) {
         health -= amount;
         alive = health > 0;
+    }
+
+    public void cameraDraw(){
+        float x = Game.mainCharacter.x;
+        float y = Game.mainCharacter.y;
     }
 
     public abstract void draw();
