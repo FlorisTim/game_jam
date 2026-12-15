@@ -4,14 +4,13 @@ import Engine.Game;
 import GameObjects.Entity;
 import GameObjects.Items.Sword;
 import processing.core.PConstants;
-import processing.core.PImage;
 
 
 public class Player extends Entity {
     public Player(float x, float y) {
         super(x, y);
 
-        health = 10;
+        health = 100;
         maxHealth = 100;
 
         image = sketch.loadImage("assets/john_smith.png");
@@ -74,6 +73,16 @@ public class Player extends Entity {
         sketch.translate(x+30,y-60);
         sketch.rotate((float)Math.sin((Game.timer*4) ) * speed);
         sketch.rect(-7,0,14,60);
+
+        if (mainHand != null){
+            sketch.translate(-73,90);
+
+            sketch.rotate(5);
+
+            mainHand.draw(0,0);
+
+        }
+
         sketch.popMatrix();
     }
 
