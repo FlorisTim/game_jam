@@ -2,6 +2,8 @@ package GameObjects.Entities;
 
 import Engine.Game;
 import GameObjects.Entity;
+import GameObjects.Items.Egg;
+import GameObjects.Items.RottenApple;
 import GameObjects.Items.Sword;
 import processing.core.PImage;
 
@@ -21,7 +23,8 @@ public class Player extends Entity {
     }
 
     public void start() {
-        giveItem(new Sword(200));
+        giveItem(new RottenApple());
+giveItem(new Egg());
     }
 
     public void update() {
