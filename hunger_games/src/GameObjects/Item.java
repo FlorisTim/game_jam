@@ -15,6 +15,9 @@ public abstract class Item {
     public abstract void use();
     public abstract void draw(float x, float y);
     public void remove(){
+        if (owner.mainHand == this){
+            owner.mainHand = null;
+        }
         used = true;
     }
     public static void grant(PApplet sketch){

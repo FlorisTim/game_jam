@@ -3,6 +3,7 @@ package GameObjects.Entities;
 import Engine.Game;
 import GameObjects.Entity;
 import GameObjects.Item;
+import processing.core.PApplet;
 
 public class DroppedItem  extends Entity {
 
@@ -18,8 +19,10 @@ public class DroppedItem  extends Entity {
     public void update() {}
 
     public void touch(Entity entity) {
-        entity.giveItem(item);
-        delete();
+        if (entity instanceof Player || entity instanceof Enemy){
+            entity.giveItem(item);
+            delete();
+        }
     }
 
     public void draw() {

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import Engine.Game;
+import GameObjects.Entities.DroppedItem;
 import GameObjects.Items.Apple;
 import processing.core.PApplet;
 import processing.core.PImage;
@@ -94,15 +95,22 @@ public abstract class Entity {
     }
 
     public void delete(){
+        for (Item i : inventory){
+            Game.newEntities.add(new DroppedItem((float) (x + Math.random()*5),(float) (y + Math.random()*5), i));
+        }
         alive = false;
     }
 
     public void damage(int amount) {
         health -= amount;
-        alive = health > 0;
+        if (health < 0){
+            delete();
+        }
     }
 
     public void cameraDraw(){
+        float ox = this.x;
+        float oy = this.y;
         float x = Game.mainCharacter.x - sketch.pixelWidth/2f + 90;
         float y = Game.mainCharacter.y - sketch.pixelHeight/2f + 100;
 
@@ -111,8 +119,8 @@ public abstract class Entity {
 
         draw();
 
-        this.x += x;
-        this.y += y;
+        this.x = ox;
+        this.y = oy;
     }
 
     public abstract void draw();

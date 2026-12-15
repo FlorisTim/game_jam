@@ -7,6 +7,7 @@ import processing.core.PApplet;
 public class Main extends PApplet {
 
     public void settings() {
+        pixelDensity(1);
         size(800, 600);
     }
 
