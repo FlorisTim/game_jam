@@ -17,13 +17,14 @@ public class Chicken extends Entity {
 
     }
 
+
     @Override
     public void draw() {
         sketch.image(image, x-50, y+30);
     }
 
     public void start() {
-        giveItem(new Sword(5, 10));
+
 
     }
 

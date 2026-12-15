@@ -2,6 +2,7 @@ package GameObjects.Entities;
 
 import Engine.Game;
 import GameObjects.Entity;
+import GameObjects.Items.KunaiKnifes;
 import GameObjects.Items.Sword;
 import processing.core.PConstants;
 
@@ -19,6 +20,7 @@ public class Player extends Entity {
 
     public void start() {
         giveItem(new Sword(5, 10));
+        giveItem(new KunaiKnifes(5, 10));
     }
 
     public void update() {
