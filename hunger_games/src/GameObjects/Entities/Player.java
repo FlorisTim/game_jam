@@ -13,8 +13,8 @@ public class Player extends Entity {
         health = 100;
         maxHealth = 100;
 
-        image = sketch.loadImage("assets/john_smith.png");
-        image.resize(200,200);
+        image = sketch.loadImage("assets/SlopSantaHat.png");
+        image.resize(250,200);
     }
 
     public void start() {
@@ -51,6 +51,7 @@ public class Player extends Entity {
         sketch.translate(x,y-60);
         sketch.rect(-22,  (float)Math.cos((Game.timer*4)) * speed * 10,44,60);
         sketch.rect(-18,  (float)Math.sin((Game.timer*4)) * speed * 10 - 36,36,36);
+        sketch.image(image, -105, (float)Math.sin((Game.timer*4 - 1)) * speed * 10 - 134);
         sketch.popMatrix();
     }
 
