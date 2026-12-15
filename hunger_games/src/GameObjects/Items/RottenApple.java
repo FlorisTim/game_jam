@@ -21,8 +21,13 @@ public class RottenApple extends Item {
 
 
     public void use(Entity target) {
-        if (used)
-            owner.heal(-5);
+
+    }
+
+    @Override
+    public void use() {
+        if (Math.random() < 0.5)
+            owner.heal(-2);
         else owner.heal(+5);
         remove();
     }

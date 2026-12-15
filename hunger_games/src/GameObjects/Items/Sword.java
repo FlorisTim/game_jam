@@ -24,6 +24,10 @@ public class Sword extends Item {
         }
     }
 
+    public void use() {
+        owner.mainHand = this;
+    }
+
     @Override
     public void draw(float x, float y) {
         sketch.image(this.image, x, y);

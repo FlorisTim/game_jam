@@ -17,8 +17,11 @@ public class KunaiKnifes extends Item {
         sketch.image(image, x, y);
     }
 
-    public void use(Entity target){
+    public void use(){
         owner.heal(5);
         remove();
+    }
+
+    public void use(Entity target){
     }
 }

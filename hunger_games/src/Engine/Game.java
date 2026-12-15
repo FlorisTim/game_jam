@@ -73,8 +73,7 @@ public class Game {
             sketch.fill(64);
             sketch.rect(inventX, 35, i.image.pixelWidth, i.image.pixelHeight);
             i.draw(inventX, 35);
-            GUI.button(inventX + 32, 145, "U", i::useSingular);
-            GUI.button(inventX + 80, 145, "S", () -> {i.owner.mainHand = i;});
+            GUI.button(inventX + 32, 145, "U", i::use);
 
             inventX += i.image.pixelWidth + 10;
         }

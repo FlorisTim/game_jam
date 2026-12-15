@@ -18,6 +18,10 @@ public class Apple extends Item {
     }
 
     public void use(Entity target){
+
+    }
+
+    public void use() {
         owner.heal(5);
         remove();
     }

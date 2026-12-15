@@ -18,11 +18,14 @@ public class Egg extends Item {
     }
 
     public void use(Entity target){
-        owner.heal(5);
-        remove();
     }
 
 
+
+    public void use(){
+        owner.heal(5);
+        remove();
+    }
 
 
     }
