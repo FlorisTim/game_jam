@@ -72,7 +72,9 @@ public class Game {
             sketch.fill(64);
             sketch.rect(inventX, 35, i.image.pixelWidth, i.image.pixelHeight);
             i.draw(inventX, 35);
-            GUI.button(inventX + 55, 135, "Use", i::useSingular);
+            GUI.button(inventX + 32, 145, "U", i::useSingular);
+            GUI.button(inventX + 80, 145, "S", () -> {i.owner.mainHand = i;});
+
             inventX += i.image.pixelWidth + 10;
         }
         ArrayList<Entity> newEntities = new ArrayList<>();

@@ -1,0 +1,90 @@
+package GameObjects.Entities;
+
+import Engine.Game;
+import GameObjects.Entity;
+import processing.core.PConstants;
+
+public class Enemy extends Entity {
+
+    public Enemy(float x, float y) {
+        super(x, y);
+    }
+
+    public void start() {
+
+    }
+
+    public void update() {
+
+    }
+
+    public void touch(Entity entity) {
+
+    }
+
+    public void draw(){
+        sketch.pushMatrix();
+        sketch.translate(70,100);
+        float speed = (float) Math.sqrt(xVel*xVel + yVel*yVel)/20;
+        leftLeg(speed);
+        rightLeg(speed);
+        leftArm(speed);
+        torso(speed);
+        rightArm(speed);
+        sketch.popMatrix();
+    }
+
+    void torso(float speed){
+        sketch.fill(255,255,1);
+
+        sketch.pushMatrix();
+        sketch.translate(x,y-60);
+        sketch.rect(-22,  (float)Math.cos((Game.timer*4)) * speed * 10,44,60);
+        sketch.rect(-18,  (float)Math.sin((Game.timer*4)) * speed * 10 - 36,36,36);
+        sketch.popMatrix();
+    }
+
+    void leftArm(float speed){
+
+        sketch.fill(255,255,1);
+
+        sketch.pushMatrix();
+        sketch.translate(x-30,y-60);
+        sketch.rotate((float)Math.sin((Game.timer*4) + PConstants.PI) * speed);
+        sketch.rect(-7,0,14,60);
+        sketch.popMatrix();
+    }
+
+    void rightArm(float speed){
+
+        sketch.fill(255,1,1);
+
+        sketch.pushMatrix();
+        sketch.translate(x+30,y-60);
+        sketch.rotate((float)Math.sin((Game.timer*4) ) * speed);
+        sketch.rect(-7,0,14,60);
+        sketch.popMatrix();
+    }
+
+    void rightLeg(float speed){
+
+        sketch.fill(255,1,255);
+
+        sketch.pushMatrix();
+        sketch.translate(x+15,y);
+        sketch.rotate((float)Math.sin((Game.timer*4) + PConstants.PI) * speed);
+        sketch.rect(-9,0,18,60);
+        sketch.popMatrix();
+    }
+
+    void leftLeg(float speed){
+
+        sketch.fill(1,1,255);
+
+        sketch.pushMatrix();
+        sketch.translate(x-15,y);
+        sketch.rotate((float)Math.sin(Game.timer*4) * speed);
+        sketch.rect(-9,0,18,60);
+        sketch.popMatrix();
+    }
+}

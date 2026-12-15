@@ -4,8 +4,8 @@ import GameObjects.Entity;
 import GameObjects.Item;
 
 public class Sword extends Item {
-    public int durability = 100;
-    public int damage = 5;
+    public int durability;
+    public int damage;
 
     public Sword(int durability, int damage){
         this.durability = durability;

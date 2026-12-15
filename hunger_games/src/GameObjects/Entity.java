@@ -23,6 +23,8 @@ public abstract class Entity {
     public PImage image = null;
     public static PApplet sketch = null;
 
+    public Item mainHand = null;
+
     public static void grant(PApplet sketch) {
         Entity.sketch = sketch;
     }
